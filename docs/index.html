@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Books — kindle-calibre-lite demo</title>
+  <style>
+    body{font-family:sans-serif;background:#fff;color:#000;margin:0;padding:12px;font-size:18px;line-height:1.35;max-width:720px}
+    h1{font-size:24px;margin:0 0 10px 0;border-bottom:2px solid #000;padding-bottom:6px}
+    .note{font-size:14px;border:1px solid #000;padding:6px 10px;margin:0 0 12px 0;background:#f7f7f7}
+    .note a{color:#000;font-weight:bold}
+    form{margin:0 0 14px 0}
+    input[type=text]{font-size:18px;padding:8px;width:65%;max-width:420px;border:2px solid #000;background:#fff;color:#000}
+    button,a.btn{display:inline-block;font-size:16px;font-weight:bold;padding:8px 12px;border:2px solid #000;background:#fff;color:#000;text-decoration:none;margin:4px 6px 4px 0;cursor:pointer}
+    a.btn-primary{background:#000;color:#fff}
+    .book{border-bottom:1px solid #000;padding:10px 0}
+    .title{font-size:19px;font-weight:bold;margin:0 0 2px 0}
+    .author{font-size:15px;margin:0 0 6px 0}
+    .msg{font-size:14px;margin:12px 0 0 0;min-height:1.4em}
+  </style>
+</head>
+<body>
+  <h1 id="heading">Books (6)</h1>
+  <div class="note">
+    Static preview with sample public-domain titles. The real
+    <a href="https://github.com/Player798xy/kindle-calibre-lite">kindle-calibre-lite</a>
+    server sends <strong>zero JavaScript</strong> and reads your Calibre <code>metadata.db</code> live.
+  </div>
+  <form id="search-form" action="#">
+    <input id="q" type="text" name="q" placeholder="Search title or author...">
+    <button type="submit">Search</button>
+    <a id="clear" class="btn" href="#" style="display:none">All</a>
+  </form>
+  <div id="list"></div>
+  <div id="msg" class="msg"></div>
+
+  <script>
+    const SAMPLE_BOOKS = [
+      { id: 6, title: "The Time Machine", author: "H. G. Wells", formats: [["AZW3", "214 KB"], ["EPUB", "168 KB"]] },
+      { id: 5, title: "Frankenstein; Or, The Modern Prometheus", author: "Mary Shelley", formats: [["AZW3", "492 KB"], ["MOBI", "431 KB"], ["EPUB", "355 KB"]] },
+      { id: 4, title: "Pride and Prejudice", author: "Jane Austen", formats: [["AZW3", "610 KB"], ["PDF", "1.4 MB"]] },
+      { id: 3, title: "Moby-Dick; or, The Whale", author: "Herman Melville", formats: [["MOBI", "1.1 MB"], ["EPUB", "890 KB"]] },
+      { id: 2, title: "The Adventures of Sherlock Holmes", author: "Arthur Conan Doyle", formats: [["AZW3", "384 KB"], ["EPUB", "312 KB"]] },
+      { id: 1, title: "Alice's Adventures in Wonderland", author: "Lewis Carroll", formats: [["PDF", "640 KB"], ["EPUB", "195 KB"]] }
+    ];
+
+    const listEl = document.getElementById("list");
+    const headingEl = document.getElementById("heading");
+    const msgEl = document.getElementById("msg");
+    const qEl = document.getElementById("q");
+    const clearEl = document.getElementById("clear");
+
+    function render(query) {
+      const q = query.trim().toLowerCase();
+      const books = SAMPLE_BOOKS.filter(
+        b => !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
+      );
+      headingEl.textContent = "Books (" + books.length + ")";
+      clearEl.style.display = q ? "inline-block" : "none";
+      msgEl.textContent = "";
+
+      if (!books.length) {
+        listEl.innerHTML = "<p>No results.</p>";
+        return;
+      }
+
+      listEl.innerHTML = books.map(b => {
+        const btns = b.formats.map(([fmt, sz]) => {
+          const cls = (fmt === "AZW3" || fmt === "MOBI") ? "btn btn-primary" : "btn";
+          return '<a class="' + cls + '" href="#dl-' + b.id + '-' + fmt + '" data-book="' +
+            escapeHtml(b.title) + '" data-fmt="' + fmt + '">' + fmt + " (" + sz + ")</a>";
+        }).join("");
+        return '<div class="book">' +
+          '<div class="title">' + escapeHtml(b.title) + "</div>" +
+          '<div class="author">' + escapeHtml(b.author) + "</div>" +
+          "<div>" + btns + "</div></div>";
+      }).join("");
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("search-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      render(qEl.value);
+    });
+
+    clearEl.addEventListener("click", function (e) {
+      e.preventDefault();
+      qEl.value = "";
+      render("");
+    });
+
+    listEl.addEventListener("click", function (e) {
+      const a = e.target.closest("a[data-fmt]");
+      if (!a) return;
+      e.preventDefault();
+      msgEl.textContent = 'Demo only — on your server this downloads "' + a.dataset.book + '" as ' + a.dataset.fmt + ".";
+    });
+
+    render("");
+  </script>
+</body>
+</html>

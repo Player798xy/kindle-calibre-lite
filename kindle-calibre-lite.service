@@ -1,0 +1,13 @@
+[Unit]
+Description=Kindle Calibre Lite - lightweight e-ink book server
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+ExecStart=/usr/bin/python3 /path/to/kindle-calibre-lite/kindle_server.py --library /path/to/calibre-library --port 8084
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
