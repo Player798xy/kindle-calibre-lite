@@ -1,12 +1,20 @@
 # kindle-calibre-lite
 
-Ultra-lightweight, zero-JavaScript web UI for downloading books from a **Calibre** or **Calibre-Web-Automated** library on a Kindle e-ink browser.
+Ultra-lightweight, zero-JavaScript web UI for downloading books from a **[Calibre](https://calibre-ebook.com/)** or **[Calibre-Web-Automated](https://github.com/crocodilestick/Calibre-Web-Automated)** library on a Kindle e-ink browser.
 
 **Live demo:** https://player798xy.github.io/kindle-calibre-lite/
 
 ## Why?
 
-Modern library UIs (like Calibre-Web) are great on a PC or phone, but slow and cramped on the Kindle browser. This single Python file reads `metadata.db` directly (read-only) and serves a crisp black-and-white page that loads instantly over your local network.
+Modern library UIs (like [Calibre-Web](https://github.com/janeczku/calibre-web) and [Calibre-Web-Automated](https://github.com/crocodilestick/Calibre-Web-Automated)) are great on a PC or phone, but slow and cramped on the Kindle browser. This single Python file reads `metadata.db` directly (read-only) and serves a crisp black-and-white page that loads instantly over your local network.
+
+## Recommended pairing
+
+This tool is meant to run *alongside* a full library manager (not replace it):
+
+- **[Calibre-Web-Automated](https://github.com/crocodilestick/Calibre-Web-Automated)** *(what I use, on [CasaOS](https://casaos.io/))* — upload books, manage metadata, and auto-convert to `AZW3`
+- **[Calibre-Web](https://github.com/janeczku/calibre-web)** or desktop **[Calibre](https://calibre-ebook.com/)** — also fully compatible, since all of them share the same `metadata.db` format
+- **kindle-calibre-lite** — fast, login-free download page for the Kindle e-ink browser
 
 ## Features
 
