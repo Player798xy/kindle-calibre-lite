@@ -45,6 +45,20 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now kindle-calibre-lite
 ```
 
+## Set up with an AI Agent
+
+Copy and paste this prompt into your AI coding agent (e.g. Antigravity, Claude Code, Codex) and fill in your server details if needed:
+
+```text
+Set up https://github.com/Player798xy/kindle-calibre-lite on my server so I can download books from my Calibre / Calibre-Web-Automated library on my Kindle browser.
+
+1. Find my existing Calibre library directory (containing metadata.db).
+2. Download kindle_server.py and check that port 8084 is free (pick another free port if it's in use).
+3. Install and enable it as a systemd service using kindle-calibre-lite.service so it starts automatically on boot (no Docker or extra Python packages needed).
+4. Verify the page returns HTTP 200 and a book download works.
+5. Reply with the exact http://<server-ip>:<port> URL I should bookmark on my Kindle.
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
